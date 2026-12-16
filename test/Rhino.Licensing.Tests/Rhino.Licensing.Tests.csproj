@@ -1,5 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk" TreatAsLocalProperty="CollectCoverage">
+
+  <!-- Coverlet instrumenting Rhino.Licensing.dll makes xunit discover no tests on net48. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net48'">
+    <CollectCoverage>false</CollectCoverage>
+  </PropertyGroup>
 
   <PropertyGroup>
     <TargetFrameworks>netcoreapp3.1;net48</TargetFrameworks>
